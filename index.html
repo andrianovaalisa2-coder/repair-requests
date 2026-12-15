@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Журнал заявок на ремонт оборудования</title>
+<!-- Подключаем файл со стилями -->
+<link rel="stylesheet" href="style.css">
+<!-- Подключаем библиотеку Chart.js для графика -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<!-- ШАПКА САЙТА -->
+<header class="header">
+<div class="header-inner">
+<!-- ЛОГОТИП -->
+<div class="blok-logotipa">
+<img src="logo.jpg" alt="Логотип АО Черниговец" class="logotip">
+</div>
+<!-- Заголовок -->
+<div class="zagolovok-sayta">
+<h1>Журнал заявок на ремонт</h1>
+<p>АО «Черниговец»</p>
+</div>
+<div class="blok-polzovatelya">
+<span id="infoPolzovatelya" class="metka-polzovatelya"></span>
+<button id="knopkaVyhod" class="knopka-vyhod hidden">Выйти</button>
+</div>
+</div>
+</header>
+<!-- МЕНЮ -->
+<main class="container">
+<!-- БЛОК ВХОДА  -->
+<section id="blokVhoda" class="card karta-vhoda">
+<h2>Вход в систему</h2>
+<div class="polya-vhoda">
+<!-- Логин -->
+<div class="field">
+<label for="poleLogina">Логин</label>
+<input id="poleLogina" placeholder="Введите логин" autocomplete="username">
+</div>
+<!-- Пароль -->
+<div class="field">
+<label for="poleParolya">Пароль</label>
+<input id="poleParolya" type="password" placeholder="Введите пароль" autocomplete="current-password">
+</div>
+</div>
+<!-- Кнопка входа -->
+<button id="knopkaVoyti" class="knopka-glavnaya">Войти</button>
+<!-- Роли -->
+<div class="podskazka">
+<p><b>Сотрудник:</b> sotrudnik / 123 — создание, просмотр и удаление своих новых заявок</p>
+<p><b>Диспетчер:</b> dispetcher / 123 — все заявки, смена статусов, удаление, отчёт</p>
+</div>
+</section>
+<!-- ОСНОВА -->
+<section id="blokRaboty" class="hidden">
+<div id="bannerRoli" class="banner-roli"></div>
+<div id="rabochayaZona" class="layout">
+<!-- КАРТОЧКА СОЗДАНИЯ НОВОЙ ЗАЯВКИ  -->
+<div id="kartaSozdaniya" class="card">
+<h2>Новая заявка</h2>
+<form id="formaZayavki" class="form-grid">
+<!-- Оборудования -->
+<div class="field">
+<label for="vyborOborudovaniya">Оборудование</label>
+<select id="vyborOborudovaniya">
+<option>Экскаватор</option>
+<option>Конвейер</option>
+<option>Дробилка</option>
+<option>Насос</option>
+<option>Вентилятор</option>
+</select>
+</div>
+<!-- Участки -->
+<div class="field">
+<label for="vyborUchastka">Участок</label>
+<select id="vyborUchastka">
+<option>Участок №1</option>
+<option>Участок №2</option>
+<option>Ремонтная служба</option>
+<option>Диспетчерская</option>
+</select>
+</div>
+<!-- Неисправности -->
+<div class="field">
+<label for="vyborTipaPolomki">Тип неисправности</label>
+<select id="vyborTipaPolomki">
+<option>Механическая</option>
+<option>Электрическая</option>
+<option>Гидравлика</option>
+<option>Прочее</option>
+</select>
+</div>
+<!-- Приоритетность -->
+<div class="field">
+<label for="vyborPrioriteta">Приоритет</label>
+<select id="vyborPrioriteta">
+<option>Обычная</option>
+<option>Срочная</option>
+<option>Критическая</option>
+</select>
+</div>
+<!-- Дата обнаружения -->
+<div class="field">
+<label for="poleDaty">Дата обнаружения</label>
+<input id="poleDaty" type="date">
+</div>
+<!-- Ответственный -->
+<div class="field">
+<label for="vyborOtveta">Ответственный</label>
+<select id="vyborOtveta">
+<option>Не назначен</option>
+<option>Шевченко А.Р.</option>
+<option>Липов С.А.</option>
+<option>Белов А.О.</option>
+</select>
+</div>
+<!-- ФИО сотрудника -->
+<div class="field">
+<label for="poleSotrudnika">ФИО сотрудника</label>
+<input id="poleSotrudnika" placeholder="Фамилия И.О.">
+</div>
+<!-- Телефон -->
+<div class="field">
+<label for="poleTelefona">Телефон</label>
+<input id="poleTelefona" placeholder="+8 800 555-35-35">
+</div>
+<!-- Описание неисправности -->
+<div class="field full">
+<label for="poleOpisaniya">Описание неисправности</label>
+<textarea id="poleOpisaniya" placeholder="Опишите проблему"></textarea>
+</div>
+<!-- Комментарий -->
+<div class="field full">
+<label for="poleKommentariya">Комментарий</label>
+<textarea id="poleKommentariya" placeholder="Дополнительная информация"></textarea>
+</div>
+<!-- Кнопка отправки формы -->
+<div class="field full">
+<button type="submit" class="knopka-glavnaya">Добавить заявку</button>
+</div>
+</form>
+</div>
+<!-- КАРТОЧКА СО СПИСКОМ ЗАЯВОК (отдельная карточка, не внутри формы!) -->
+<div id="kartaSpiska" class="card">
+<!-- Заголовок карточки -->
+<div class="shapka-karty">
+<h2 id="zagolovokSpiska">Список заявок</h2>
+</div>
+<!-- Фильтры по статусу и приоритету -->
+<div class="filters">
+<select id="filtrStatusa">
+<option value="Все">Все статусы</option>
+<option>Новая</option>
+<option>В работе</option>
+<option>Выполнена</option>
+</select>
+<select id="filtrPrioriteta">
+<option value="Все">Все приоритеты</option>
+<option>Обычная</option>
+<option>Срочная</option>
+<option>Критическая</option>
+</select>
+</div>
+<div class="table-wrap">
+<table>
+<!-- Шапка таблицы -->
+<thead>
+<tr>
+<th>№</th>
+<th>Оборудование</th>
+<th>Неисправность</th>
+<th>Приоритет</th>
+<th>Статус</th>
+<th>Дата / сотрудник</th>
+<th>Отв.</th>
+<th>Действие</th>
+</tr>
+</thead>
+<tbody id="teloTablitsy"></tbody>
+</table>
+</div>
+<!-- Надпись, если заявок нет -->
+<p id="netZayavok" class="empty hidden">Заявок пока нет</p>
+</div>
+</div>
+<!-- КАРТОЧКА С ГРАФИКОМ -->
+<div id="kartaGrafika" class="card karta-grafika hidden">
+<h2>Отчёт по статусам заявок</h2>
+<div class="obolochka-grafika">
+<!-- Сюда Chart.js рисует диаграмму -->
+<canvas id="grafikStatusov"></canvas>
+</div>
+</div>
+</section>
+</main>
+<!-- Подключаем файл со скриптом -->
+<script src="script.js"></script>
+</body>
+</html>
