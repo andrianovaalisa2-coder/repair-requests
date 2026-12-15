@@ -383,7 +383,7 @@ document.getElementById("formaZayavki").addEventListener("submit", (sobytie) => 
         comment: document.getElementById("poleKommentariya").value.trim(),
         userLogin: tekushchiyPolzovatel.login
     });
-
+// Доработка: добавлены фильтры и удаление заявок
     // Сохраняем, перерисовываем таблицу и очищаем форму
     sohranitZayavki();
     pokazatZayavki();
